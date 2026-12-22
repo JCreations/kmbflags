@@ -243,9 +243,9 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
     }
 
     /**
-     * Renders a sleek, blocky ceremonial indoor flag draped steeply alongside the mahogany staff
-     * in 6 unbroken vertical strips with a soft 3D left-right S-fold (matching the crisp blocky
-     * aesthetic of the outdoor pole and wall flags, with zero wedding-cake tier clutter).
+     * Renders a blocky ceremonial indoor flag gathered under the gold eagle, bowing out
+     * on one side and sweeping gracefully across the front of the mahogany staff to the
+     * opposite side, tapering to a point just above the brass pedestal.
      */
     private void submitStandFlag(
             FlagRenderState state,
@@ -255,61 +255,52 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
             int light,
             int overlay
     ) {
-        final int strips = 6;
-        final float drapedWidth = 0.68f;  // sleekly tucked close to the mahogany staff
-        final float flagHeight = 0.92f;   // tall stately drape
-        final float totalDroop = 0.56f;   // steep ceremonial droop toward the fly end
-        final float halfThick = 0.044f;
+        final float halfThick = 0.042f;
         final float time = state.time;
         final float posPhase = state.posPhase;
 
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);
 
-        // Orient outward from the stand according to state.facing
+        // Front of the draped stand faces state.facing
         float yRot = switch (state.facing) {
-            case NORTH -> 90.0f;
-            case WEST -> 180.0f;
-            case SOUTH -> -90.0f;
-            case EAST -> 0.0f;
+            case SOUTH -> 0.0f;
+            case EAST -> 90.0f;
+            case NORTH -> 180.0f;
+            case WEST -> -90.0f;
             default -> 0.0f;
         };
         poseStack.rotateDegrees(Axis.YP, yRot);
 
-        final float startX = 0.0625f; // flush against the mahogany staff
-        final float topY = 0.6875f;   // right below the gold eagle collar
+        final float topY = 0.6875f; // right below the gold eagle collar
+        final float tinySway = (float) Math.sin(time * 0.025f + posPhase) * 0.008f;
+
+        // 6 clean unbroken blocky strips that bow out right, sweep across the front of the staff,
+        // and tuck back on the left, tapering down to a graceful point above the brass base.
+        // Each entry: { centerX, centerZ, yTopOffset, stripHeight, widthX }
+        final float[][] profile = {
+            { 0.06f,  0.04f,  0.00f, 0.74f, 0.14f}, // Strip 0: gathered tight at top-right under eagle
+            { 0.17f,  0.09f, -0.10f, 0.86f, 0.16f}, // Strip 1: bows outward right-front
+            { 0.24f,  0.13f, -0.24f, 0.96f, 0.16f}, // Strip 2: widest outer right curve
+            { 0.11f,  0.14f, -0.40f, 1.02f, 0.18f}, // Strip 3: sweeps across front of pole to lowest point
+            {-0.05f,  0.11f, -0.52f, 0.88f, 0.17f}, // Strip 4: crosses over to left-front of pole
+            {-0.17f,  0.05f, -0.62f, 0.70f, 0.15f}  // Strip 5: tucks back cleanly on left side above base
+        };
 
         collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
-            float stripW = drapedWidth / strips;
-            float xOverlap = 0.003f;
-            float maxStepZ = halfThick * 1.30f;
-
-            float prevZ = 0.0f;
+            int strips = profile.length;
             for (int i = 0; i < strips; i++) {
                 float t = (float) i / (strips - 1);
-                // Relaxed ceremonial left-right S-fold + ultra-subtle indoor breathing sway
-                float fold = (float) Math.sin(t * Math.PI * 2.25f) * 0.085f * (0.20f + 0.80f * t);
-                float tinySway = (float) Math.sin(time * 0.025f - i * 0.45f + posPhase) * 0.008f * t;
-                float rawZ = (i == 0) ? 0.0f : (fold + tinySway);
+                float cx = profile[i][0];
+                float cz = profile[i][1] + tinySway * t;
+                float y1 = topY + profile[i][2];
+                float y0 = y1 - profile[i][3];
+                float hw = profile[i][4] * 0.5f;
 
-                float zOff;
-                if (i == 0) {
-                    zOff = 0.0f;
-                } else {
-                    float dz = rawZ - prevZ;
-                    zOff = prevZ + Math.max(-maxStepZ, Math.min(maxStepZ, dz));
-                }
-                prevZ = zOff;
-
-                // Steep, graceful ceremonial drape curve (leaves lower mahogany shaft & brass base visible)
-                float yDroop = -totalDroop * (float) Math.pow(t, 1.12);
-
-                float x0 = startX + i * stripW - (i > 0 ? xOverlap : 0.0f);
-                float x1 = startX + (i + 1) * stripW + (i < strips - 1 ? xOverlap : 0.0f);
-                float y1 = topY + yDroop;
-                float y0 = y1 - flagHeight;
-                float z0 = zOff - halfThick;
-                float z1 = zOff + halfThick;
+                float x0 = cx - hw;
+                float x1 = cx + hw;
+                float z0 = cz - halfThick;
+                float z1 = cz + halfThick;
 
                 float u0 = (float) i / strips;
                 float u1 = (float) (i + 1) / strips;
