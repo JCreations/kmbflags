@@ -40,12 +40,17 @@ public class KmbFlagsMod implements ModInitializer {
     public static Block FLAGPOLE_BLOCK;
     public static Block INDOOR_STAND_BLOCK;
     public static Block WALL_FLAG_BLOCK;
+    public static Block DESK_FLAG_BLOCK;
+    public static Block DOUBLE_DESK_FLAG_BLOCK;
     public static Block FLAG_BLOCK;
     public static Item FLAGPOLE_ITEM;
     public static Item INDOOR_STAND_ITEM;
     public static Item WALL_FLAG_ITEM;
+    public static Item DESK_FLAG_ITEM;
+    public static Item DOUBLE_DESK_FLAG_ITEM;
     public static Item CUSTOM_FLAG_ITEM;
     public static BlockEntityType<FlagBlockEntity> FLAG_BLOCK_ENTITY;
+    public static BlockEntityType<DeskFlagBlockEntity> DESK_FLAG_BLOCK_ENTITY;
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -87,6 +92,26 @@ public class KmbFlagsMod implements ModInitializer {
                         .noOcclusion())
         );
 
+        ResourceKey<Block> deskFlagBlockKey = ResourceKey.create(Registries.BLOCK, id("desk_flag"));
+        DESK_FLAG_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                deskFlagBlockKey,
+                new DeskFlagBlock(BlockBehaviour.Properties.of()
+                        .setId(deskFlagBlockKey)
+                        .strength(0.8f, 1.5f)
+                        .noOcclusion(), false)
+        );
+
+        ResourceKey<Block> doubleDeskFlagBlockKey = ResourceKey.create(Registries.BLOCK, id("double_desk_flag"));
+        DOUBLE_DESK_FLAG_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                doubleDeskFlagBlockKey,
+                new DeskFlagBlock(BlockBehaviour.Properties.of()
+                        .setId(doubleDeskFlagBlockKey)
+                        .strength(0.8f, 1.5f)
+                        .noOcclusion(), true)
+        );
+
         ResourceKey<Block> flagBlockKey = ResourceKey.create(Registries.BLOCK, id("flag"));
         FLAG_BLOCK = Registry.register(
                 BuiltInRegistries.BLOCK,
@@ -121,6 +146,20 @@ public class KmbFlagsMod implements ModInitializer {
                 new BlockItem(WALL_FLAG_BLOCK, new Item.Properties().setId(wallFlagItemKey).useBlockDescriptionPrefix())
         );
 
+        ResourceKey<Item> deskFlagItemKey = ResourceKey.create(Registries.ITEM, id("desk_flag"));
+        DESK_FLAG_ITEM = Registry.register(
+                BuiltInRegistries.ITEM,
+                deskFlagItemKey,
+                new BlockItem(DESK_FLAG_BLOCK, new Item.Properties().setId(deskFlagItemKey).useBlockDescriptionPrefix())
+        );
+
+        ResourceKey<Item> doubleDeskFlagItemKey = ResourceKey.create(Registries.ITEM, id("double_desk_flag"));
+        DOUBLE_DESK_FLAG_ITEM = Registry.register(
+                BuiltInRegistries.ITEM,
+                doubleDeskFlagItemKey,
+                new BlockItem(DOUBLE_DESK_FLAG_BLOCK, new Item.Properties().setId(doubleDeskFlagItemKey).useBlockDescriptionPrefix())
+        );
+
         ResourceKey<Item> customItemKey = ResourceKey.create(Registries.ITEM, id("custom_flag"));
         CUSTOM_FLAG_ITEM = Registry.register(
                 BuiltInRegistries.ITEM,
@@ -132,6 +171,12 @@ public class KmbFlagsMod implements ModInitializer {
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 id("flag"),
                 FabricBlockEntityTypeBuilder.create(FlagBlockEntity::new, FLAG_BLOCK, WALL_FLAG_BLOCK).build()
+        );
+
+        DESK_FLAG_BLOCK_ENTITY = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                id("desk_flag"),
+                FabricBlockEntityTypeBuilder.create(DeskFlagBlockEntity::new, DESK_FLAG_BLOCK, DOUBLE_DESK_FLAG_BLOCK).build()
         );
 
         // Register networking payloads
@@ -153,6 +198,18 @@ public class KmbFlagsMod implements ModInitializer {
                 FlagUploadPayload.STREAM_CODEC,
                 512 * 1024
         );
+        PayloadTypeRegistry.serverboundPlay().register(
+                DeskFlagUpdatePayload.TYPE,
+                DeskFlagUpdatePayload.STREAM_CODEC
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(DeskFlagUpdatePayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (player.blockPosition().distSqr(payload.pos()) <= 64.0 * 64.0
+                    && player.level().getBlockEntity(payload.pos()) instanceof DeskFlagBlockEntity be) {
+                be.setFlags(payload.leftFlagId(), payload.rightFlagId());
+            }
+        });
 
         ServerPlayNetworking.registerGlobalReceiver(FlagUploadPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
@@ -174,6 +231,8 @@ public class KmbFlagsMod implements ModInitializer {
             entries.accept(FLAGPOLE_ITEM);
             entries.accept(INDOOR_STAND_ITEM);
             entries.accept(WALL_FLAG_ITEM);
+            entries.accept(DESK_FLAG_ITEM);
+            entries.accept(DOUBLE_DESK_FLAG_ITEM);
             entries.accept(CUSTOM_FLAG_ITEM);
         });
 

@@ -1,5 +1,7 @@
 package com.kingmidnightbreeze.flags.client;
 
+import com.kingmidnightbreeze.flags.DeskFlagBlock;
+import com.kingmidnightbreeze.flags.DeskFlagBlockEntity;
 import com.kingmidnightbreeze.flags.FlagBlockEntity;
 import com.kingmidnightbreeze.flags.FlagItem;
 import com.kingmidnightbreeze.flags.FlagSyncPayload;
@@ -25,7 +27,16 @@ public class KmbFlagsClient implements ClientModInitializer {
                 provider
         );
 
+        BlockEntityRendererProvider<DeskFlagBlockEntity, DeskFlagRenderState> deskProvider = DeskFlagBlockEntityRenderer::new;
+        Registry.register(
+                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                KmbFlagsMod.id("desk_flag"),
+                deskProvider
+        );
+
         FlagItem.CLIENT_OPEN_DESIGNER = name -> Minecraft.getInstance().setScreenAndShow(new FlagDesignerScreen(name));
+        DeskFlagBlock.CLIENT_OPEN_DESK_UI = (pos, isDouble, left, right) ->
+                Minecraft.getInstance().setScreenAndShow(new DeskFlagScreen(pos, isDouble, left, right));
 
         ClientPlayNetworking.registerGlobalReceiver(FlagSyncPayload.TYPE, (payload, context) ->
                 ClientFlagTextures.applySyncedFlags(payload.flags())

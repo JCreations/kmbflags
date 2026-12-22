@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "wood": "kmb_flags:block/stand_wood",
+    "brass": "kmb_flags:block/stand_brass",
+    "particle": "kmb_flags:block/stand_brass"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0.0,
+        5.5
+      ],
+      "to": [
+        11.5,
+        1.0,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1.0,
+        6.5
+      ],
+      "to": [
+        10.5,
+        1.8,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
+        }
+      }
+    }
+  ]
+}

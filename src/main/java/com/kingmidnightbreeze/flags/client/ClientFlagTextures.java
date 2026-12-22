@@ -19,6 +19,17 @@ public final class ClientFlagTextures {
 
     private ClientFlagTextures() {}
 
+    public static java.util.List<String> getLoadedFlagIds() {
+        java.util.List<String> list = new java.util.ArrayList<>();
+        list.add("default");
+        for (String id : dynamicTextures.keySet()) {
+            if (!list.contains(id)) {
+                list.add(id);
+            }
+        }
+        return list;
+    }
+
     public static Identifier resolveTexture(String flagId) {
         if (flagId == null || flagId.isEmpty()) {
             return DEFAULT_TEX;

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    " G "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "kmb_flags:desk_flag",
+    "count": 1
+  }
+}

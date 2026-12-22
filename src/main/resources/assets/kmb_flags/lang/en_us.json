@@ -2,9 +2,13 @@
   "block.kmb_flags.flagpole": "Flagpole",
   "block.kmb_flags.indoor_stand": "Indoor Flag Stand",
   "block.kmb_flags.wall_flag": "Slanted Wall Flag",
+  "block.kmb_flags.desk_flag": "Desk Flag Stand",
+  "block.kmb_flags.double_desk_flag": "Double Desk Flag Stand",
   "block.kmb_flags.flag": "Flag",
   "item.kmb_flags.flagpole": "Flagpole",
   "item.kmb_flags.indoor_stand": "Indoor Flag Stand",
   "item.kmb_flags.wall_flag": "Slanted Wall Flag",
+  "item.kmb_flags.desk_flag": "Desk Flag Stand",
+  "item.kmb_flags.double_desk_flag": "Double Desk Flag Stand",
   "item.kmb_flags.custom_flag": "Flag"
 }
