@@ -275,16 +275,16 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
         final float topY = 0.6875f; // right below the gold eagle collar
         final float tinySway = (float) Math.sin(time * 0.025f + posPhase) * 0.008f;
 
-        // 6 clean unbroken blocky strips that bow out right, sweep across the front of the staff,
-        // and tuck back on the left, tapering down to a graceful point above the brass base.
+        // 6 clean unbroken blocky strips: gathered tight under eagle, bowing out right,
+        // sweeping across the front of the staff, and dropping into a fuller lower-left drape.
         // Each entry: { centerX, centerZ, yTopOffset, stripHeight, widthX }
         final float[][] profile = {
-            { 0.06f,  0.04f,  0.00f, 0.74f, 0.14f}, // Strip 0: gathered tight at top-right under eagle
-            { 0.17f,  0.09f, -0.10f, 0.86f, 0.16f}, // Strip 1: bows outward right-front
-            { 0.24f,  0.13f, -0.24f, 0.96f, 0.16f}, // Strip 2: widest outer right curve
-            { 0.11f,  0.14f, -0.40f, 1.02f, 0.18f}, // Strip 3: sweeps across front of pole to lowest point
-            {-0.05f,  0.11f, -0.52f, 0.88f, 0.17f}, // Strip 4: crosses over to left-front of pole
-            {-0.17f,  0.05f, -0.62f, 0.70f, 0.15f}  // Strip 5: tucks back cleanly on left side above base
+            { 0.07f,  0.04f,  0.00f, 0.86f, 0.16f}, // Strip 0: gathered tight at top-right under eagle
+            { 0.19f,  0.10f, -0.12f, 0.98f, 0.18f}, // Strip 1: bows outward right-front
+            { 0.27f,  0.14f, -0.26f, 1.08f, 0.19f}, // Strip 2: widest outer right curve
+            { 0.12f,  0.15f, -0.42f, 1.18f, 0.20f}, // Strip 3: sweeps across front of pole
+            {-0.06f,  0.12f, -0.54f, 1.14f, 0.20f}, // Strip 4: fuller lower-left drape
+            {-0.22f,  0.06f, -0.64f, 1.02f, 0.18f}  // Strip 5: lower-left tail dipping down near brass base
         };
 
         collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
