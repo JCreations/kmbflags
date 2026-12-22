@@ -647,6 +647,25 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
     }
 
     @Override
+    public boolean shouldRender(FlagBlockEntity be, Vec3 cameraPos) {
+        BlockState state = be.getBlockState();
+        FlagSize size = be.getFlagSize();
+        double maxDist;
+        if (state.getBlock() instanceof WallFlagBlock) {
+            maxDist = (size == FlagSize.LARGE_6X10 || size == FlagSize.HUGE_9X15 || size == FlagSize.COLOSSAL_12X20)
+                    ? 128.0 : 64.0;
+        } else if (state.hasProperty(FlagBlock.MODE) && state.getValue(FlagBlock.MODE) == FlagBlock.FlagMode.STAND) {
+            maxDist = 64.0;
+        } else if (size == FlagSize.SMALL || size == FlagSize.MEDIUM_3X5) {
+            maxDist = 128.0;
+        } else {
+            // Giant 6x10, 9x15, and 12x20 flags stay visible from afar
+            maxDist = 256.0;
+        }
+        return Vec3.atCenterOf(be.getBlockPos()).closerThan(cameraPos, maxDist);
+    }
+
+    @Override
     public boolean shouldRenderOffScreen() {
         return true;
     }
