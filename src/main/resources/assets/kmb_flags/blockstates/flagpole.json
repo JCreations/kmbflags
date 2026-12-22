@@ -1,0 +1,92 @@
+{
+  "variants": {
+    "axis=y,part=single,lit=false": {
+      "model": "kmb_flags:block/flagpole_single"
+    },
+    "axis=y,part=bottom,lit=false": {
+      "model": "kmb_flags:block/flagpole_bottom"
+    },
+    "axis=y,part=middle,lit=false": {
+      "model": "kmb_flags:block/flagpole_middle"
+    },
+    "axis=y,part=top,lit=false": {
+      "model": "kmb_flags:block/flagpole_top"
+    },
+    "axis=y,part=single,lit=true": {
+      "model": "kmb_flags:block/flagpole_single_lit"
+    },
+    "axis=y,part=bottom,lit=true": {
+      "model": "kmb_flags:block/flagpole_bottom"
+    },
+    "axis=y,part=middle,lit=true": {
+      "model": "kmb_flags:block/flagpole_middle"
+    },
+    "axis=y,part=top,lit=true": {
+      "model": "kmb_flags:block/flagpole_top_lit"
+    },
+    "axis=z,part=single,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_single",
+      "y": 0
+    },
+    "axis=z,part=middle,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_middle",
+      "y": 0
+    },
+    "axis=z,part=top,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 0
+    },
+    "axis=z,part=bottom,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 180
+    },
+    "axis=z,part=single,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_single",
+      "y": 0
+    },
+    "axis=z,part=middle,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_middle",
+      "y": 0
+    },
+    "axis=z,part=top,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 0
+    },
+    "axis=z,part=bottom,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 180
+    },
+    "axis=x,part=single,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_single",
+      "y": 90
+    },
+    "axis=x,part=middle,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_middle",
+      "y": 90
+    },
+    "axis=x,part=top,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 270
+    },
+    "axis=x,part=bottom,lit=false": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 90
+    },
+    "axis=x,part=single,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_single",
+      "y": 90
+    },
+    "axis=x,part=middle,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_middle",
+      "y": 90
+    },
+    "axis=x,part=top,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 270
+    },
+    "axis=x,part=bottom,lit=true": {
+      "model": "kmb_flags:block/flagpole_bar_end",
+      "y": 90
+    }
+  }
+}

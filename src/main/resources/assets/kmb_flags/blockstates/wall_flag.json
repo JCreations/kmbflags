@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kmb_flags:block/wall_flag",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "kmb_flags:block/wall_flag",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kmb_flags:block/wall_flag",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kmb_flags:block/wall_flag",
+      "y": 270
+    }
+  }
+}

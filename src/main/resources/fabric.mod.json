@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "kmb_flags",
+  "version": "${version}",
+  "name": "KMB Flags",
+  "description": "Custom blocky waving flags, stackable vertical & horizontal flagpoles, slanted wall flags, ceremonial indoor stands, global weather-driven wind, PNG/JPEG support, and an in-game Flag Designer.",
+  "authors": [
+    "KMB"
+  ],
+  "contact": {
+    "homepage": "https://github.com/JCreations/kmbflags",
+    "sources": "https://github.com/JCreations/kmbflags",
+    "issues": "https://github.com/JCreations/kmbflags/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/kmb_flags/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.kingmidnightbreeze.flags.KmbFlagsMod"
+    ],
+    "client": [
+      "com.kingmidnightbreeze.flags.client.KmbFlagsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

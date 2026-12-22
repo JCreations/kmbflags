@@ -1,0 +1,105 @@
+{
+  "textures": {
+    "pole": "kmb_flags:block/flagpole",
+    "finial": "kmb_flags:block/flagpole_finial",
+    "particle": "kmb_flags:block/flagpole"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        15.0,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole"
+        },
+        "south": {
+          "texture": "#pole"
+        },
+        "east": {
+          "texture": "#pole"
+        },
+        "west": {
+          "texture": "#pole"
+        },
+        "up": {
+          "texture": "#pole"
+        },
+        "down": {
+          "texture": "#pole"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        15.0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        16.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#finial"
+        },
+        "south": {
+          "texture": "#finial"
+        },
+        "east": {
+          "texture": "#finial"
+        },
+        "west": {
+          "texture": "#finial"
+        },
+        "up": {
+          "texture": "#finial"
+        },
+        "down": {
+          "texture": "#finial"
+        }
+      }
+    },
+    {
+      "from": [
+        6.25,
+        16.0,
+        6.25
+      ],
+      "to": [
+        9.75,
+        18.5,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#finial"
+        },
+        "south": {
+          "texture": "#finial"
+        },
+        "east": {
+          "texture": "#finial"
+        },
+        "west": {
+          "texture": "#finial"
+        },
+        "up": {
+          "texture": "#finial"
+        },
+        "down": {
+          "texture": "#finial"
+        }
+      }
+    }
+  ]
+}

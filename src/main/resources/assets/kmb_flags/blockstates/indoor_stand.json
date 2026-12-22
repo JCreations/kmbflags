@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_flag=false": {
+      "model": "kmb_flags:block/indoor_stand"
+    },
+    "has_flag=true": {
+      "model": "kmb_flags:block/indoor_stand_shaft"
+    }
+  }
+}

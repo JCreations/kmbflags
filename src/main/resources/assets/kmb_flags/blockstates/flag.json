@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "facing=north,mode=pole,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_pole_lit",
+      "y": 0
+    },
+    "facing=north,mode=hanging,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 0
+    },
+    "facing=north,mode=stand,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 0
+    },
+    "facing=north,mode=pole,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_pole",
+      "y": 0
+    },
+    "facing=north,mode=hanging,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 0
+    },
+    "facing=north,mode=stand,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 0
+    },
+    "facing=north,mode=pole,top=false,lit=true": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 0
+    },
+    "facing=north,mode=hanging,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 0
+    },
+    "facing=north,mode=stand,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 0
+    },
+    "facing=north,mode=pole,top=false,lit=false": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 0
+    },
+    "facing=north,mode=hanging,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 0
+    },
+    "facing=north,mode=stand,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 0
+    },
+    "facing=east,mode=pole,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_pole_lit",
+      "y": 90
+    },
+    "facing=east,mode=hanging,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 90
+    },
+    "facing=east,mode=stand,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 90
+    },
+    "facing=east,mode=pole,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_pole",
+      "y": 90
+    },
+    "facing=east,mode=hanging,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 90
+    },
+    "facing=east,mode=stand,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 90
+    },
+    "facing=east,mode=pole,top=false,lit=true": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 90
+    },
+    "facing=east,mode=hanging,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 90
+    },
+    "facing=east,mode=stand,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 90
+    },
+    "facing=east,mode=pole,top=false,lit=false": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 90
+    },
+    "facing=east,mode=hanging,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 90
+    },
+    "facing=east,mode=stand,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 90
+    },
+    "facing=south,mode=pole,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_pole_lit",
+      "y": 180
+    },
+    "facing=south,mode=hanging,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 180
+    },
+    "facing=south,mode=stand,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 180
+    },
+    "facing=south,mode=pole,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_pole",
+      "y": 180
+    },
+    "facing=south,mode=hanging,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 180
+    },
+    "facing=south,mode=stand,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 180
+    },
+    "facing=south,mode=pole,top=false,lit=true": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 180
+    },
+    "facing=south,mode=hanging,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 180
+    },
+    "facing=south,mode=stand,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 180
+    },
+    "facing=south,mode=pole,top=false,lit=false": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 180
+    },
+    "facing=south,mode=hanging,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 180
+    },
+    "facing=south,mode=stand,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 180
+    },
+    "facing=west,mode=pole,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_pole_lit",
+      "y": 270
+    },
+    "facing=west,mode=hanging,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 270
+    },
+    "facing=west,mode=stand,top=true,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 270
+    },
+    "facing=west,mode=pole,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_pole",
+      "y": 270
+    },
+    "facing=west,mode=hanging,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 270
+    },
+    "facing=west,mode=stand,top=true,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 270
+    },
+    "facing=west,mode=pole,top=false,lit=true": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 270
+    },
+    "facing=west,mode=hanging,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 270
+    },
+    "facing=west,mode=stand,top=false,lit=true": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 270
+    },
+    "facing=west,mode=pole,top=false,lit=false": {
+      "model": "kmb_flags:block/flagpole_middle",
+      "y": 270
+    },
+    "facing=west,mode=hanging,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_hanging",
+      "y": 270
+    },
+    "facing=west,mode=stand,top=false,lit=false": {
+      "model": "kmb_flags:block/flag_stand",
+      "y": 270
+    }
+  }
+}
