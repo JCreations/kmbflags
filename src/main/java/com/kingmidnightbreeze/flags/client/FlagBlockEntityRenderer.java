@@ -255,7 +255,7 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
             int light,
             int overlay
     ) {
-        final float halfThick = 0.042f;
+        final float halfThick = 0.036f;
         final float time = state.time;
         final float posPhase = state.posPhase;
 
@@ -275,16 +275,16 @@ public class FlagBlockEntityRenderer implements BlockEntityRenderer<FlagBlockEnt
         final float topY = 0.6875f; // right below the gold eagle collar
         final float tinySway = (float) Math.sin(time * 0.025f + posPhase) * 0.008f;
 
-        // 6 clean unbroken blocky strips: gathered tight under eagle, bowing out right,
-        // sweeping across the front of the staff, and dropping into a fuller lower-left drape.
+        // 6 clean unbroken blocky strips with clean Z-separation between back fold (0-2)
+        // and front sweeping fold (3-5) so they never clip into each other.
         // Each entry: { centerX, centerZ, yTopOffset, stripHeight, widthX }
         final float[][] profile = {
-            { 0.07f,  0.04f,  0.00f, 0.86f, 0.16f}, // Strip 0: gathered tight at top-right under eagle
-            { 0.19f,  0.10f, -0.12f, 0.98f, 0.18f}, // Strip 1: bows outward right-front
-            { 0.27f,  0.14f, -0.26f, 1.08f, 0.19f}, // Strip 2: widest outer right curve
-            { 0.12f,  0.15f, -0.42f, 1.18f, 0.20f}, // Strip 3: sweeps across front of pole
-            {-0.06f,  0.12f, -0.54f, 1.14f, 0.20f}, // Strip 4: fuller lower-left drape
-            {-0.22f,  0.06f, -0.64f, 1.02f, 0.18f}  // Strip 5: lower-left tail dipping down near brass base
+            { 0.07f,  0.04f,  0.00f, 0.86f, 0.15f}, // Strip 0: gathered tight at top-right under eagle
+            { 0.18f,  0.07f, -0.12f, 0.98f, 0.17f}, // Strip 1: bows outward right-back
+            { 0.26f,  0.12f, -0.26f, 1.08f, 0.16f}, // Strip 2: outer right fold turn
+            { 0.14f,  0.18f, -0.42f, 1.18f, 0.19f}, // Strip 3: front sweep (cleanly in front of Strip 1!)
+            {-0.04f,  0.15f, -0.54f, 1.14f, 0.20f}, // Strip 4: front sweep across pole (cleanly in front of Strip 0!)
+            {-0.20f,  0.09f, -0.64f, 1.02f, 0.18f}  // Strip 5: lower-left tail dipping down near brass base
         };
 
         collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
